@@ -770,3 +770,7 @@ body {
     color: #6f8f88;
     font-size: 12px;
 }
+
+.modal-credit a {
+    color: inherit;
+}

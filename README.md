@@ -94,4 +94,4 @@ npm run lint && npm run typecheck && npm test   # PR마다 CI가 같은 검사�
 ## 출처
 
 - [Phaser React TypeScript Template](https://github.com/phaserjs/template-react-ts) (MIT)로 시작했고, 템플릿 예제 코드는 정리했습니다.
-- 배경음악: **숲의 밤** · [Claude](https://claude.ai)로 직접 제작 (화면 오른쪽 아래 🔊 버튼으로 켜고 끕니다)
+- 배경음악: 숲 **엘로딘**, 점프맵 **에스페라** © 넥슨 / 메이플스토리 ([공식 유튜브](https://www.youtube.com/@MapleStoryKR)). [넥슨 게임 IP 사용 가이드](https://member.nexon.com/policy/gameipguide.aspx)에 따라 비영리로 사용하며, 넥슨 공식 콘텐츠가 아닙니다. (화면 오른쪽 아래 🔊 버튼으로 켜고 끕니다)
