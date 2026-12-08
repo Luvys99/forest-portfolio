@@ -1,6 +1,6 @@
 import { About } from '../game/data/about';
 import { Modal } from './Modal';
-import { BGM } from '../lib/bgm';
+import { BGM_CREDIT } from '../lib/bgm';
 
 interface Props
 {
@@ -39,7 +39,11 @@ export function AboutModal ({ about, onClose }: Props)
                     })}
                 </div>
             )}
-            <p className="modal-credit">배경음악: {BGM.title} · {BGM.credit}</p>
+            <p className="modal-credit">
+                배경음악: 숲 엘로딘 · 점프맵 에스페라 ©{' '}
+                <a href={BGM_CREDIT.url} target="_blank" rel="noopener noreferrer">{BGM_CREDIT.label} ↗</a>
+                {' '}· {BGM_CREDIT.notice}
+            </p>
         </Modal>
     );
 }

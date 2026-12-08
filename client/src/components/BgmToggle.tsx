@@ -1,5 +1,6 @@
 import { MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { BGM } from '../lib/bgm';
+import { EventBus } from '../game/EventBus';
+import { BGM_CREDIT, bgmFor } from '../lib/bgm';
 
 const STORAGE_KEY = 'forest-portfolio:bgm-on';
 const VOLUME = 0.4;
@@ -33,11 +34,25 @@ function saveOn (on: boolean)
 
 // 화면 구석의 🔊 버튼. 들어오자마자 재생을 시도한다.
 // 브라우저가 자동 재생을 막으면 첫 키 입력이나 클릭 때 바로 재생을 시작한다.
+// 씬이 바뀌면 그 씬의 곡으로 바꾼다 (숲: 엘로딘, 점프맵: 에스페라)
 export function BgmToggle ()
 {
     const audio = useRef<HTMLAudioElement>(null);
     const fadeTimer = useRef<number | null>(null);
+    const loadedSrc = useRef('');
     const [ on, setOn ] = useState(loadOn);
+    const [ track, setTrack ] = useState(() => bgmFor());
+
+    // 씬이 준비되면 그 씬의 곡을 고른다
+    useEffect(() =>
+    {
+        const onSceneReady = (scene: { scene: { key: string } }) => setTrack(bgmFor(scene.scene.key));
+        EventBus.on('current-scene-ready', onSceneReady);
+        return () =>
+        {
+            EventBus.off('current-scene-ready', onSceneReady);
+        };
+    }, []);
 
     // 볼륨을 천천히 올리거나 내린다
     const fadeTo = useCallback((target: number, done?: () => void) =>
@@ -76,12 +91,39 @@ export function BgmToggle ()
         {
             return;
         }
+        // 멈춘 사이에 씬이 바뀌었으면 그 씬의 곡을 불러온다
+        if (loadedSrc.current !== track.src)
+        {
+            el.src = track.src;
+            loadedSrc.current = track.src;
+        }
         el.volume = 0;
         el.play().then(() => fadeTo(VOLUME)).catch(() =>
         {
             // 아직 사용자 입력 전이면 재생이 막힌다. 아래의 첫 입력 리스너가 다시 시도한다
         });
-    }, [ fadeTo ]);
+    }, [ fadeTo, track ]);
+
+    // 재생 중에 씬이 바뀌면 지금 곡을 줄이고 새 곡으로 다시 키운다
+    useEffect(() =>
+    {
+        const el = audio.current;
+        if (!el || el.paused)
+        {
+            return;
+        }
+        // 바꾸는 도중에 원래 씬으로 돌아왔으면 바꾸기를 멈추고 다시 키운다
+        if (loadedSrc.current === track.src)
+        {
+            fadeTo(VOLUME);
+            return;
+        }
+        fadeTo(0, () =>
+        {
+            el.pause();
+            play();
+        });
+    }, [ track, fadeTo, play ]);
 
     const pause = useCallback(() =>
     {
@@ -142,13 +184,13 @@ export function BgmToggle ()
 
     return (
         <>
-            <audio ref={audio} src={BGM.src} loop preload="auto" />
+            <audio ref={audio} loop preload="auto" />
             <button
                 className="bgm-toggle"
                 onClick={toggle}
                 aria-label={on ? '배경음악 끄기' : '배경음악 켜기'}
                 aria-pressed={on}
-                title={`배경음악: ${BGM.title} (${BGM.credit})`}
+                title={`배경음악: ${track.title} (${BGM_CREDIT.label}, ${BGM_CREDIT.notice})`}
             >
                 {on ? '🔊' : '🔇'}
             </button>
