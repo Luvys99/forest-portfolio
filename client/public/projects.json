@@ -4,13 +4,16 @@
         "title": "졸업 작품",
         "subtitle": "Reflecxity · AI 음성 통역",
         "period": "",
-        "role": "Model Server 구현, 보고서·발표 자료 작성",
-        "stack": ["Python", "MariaDB", "RVC", "UVR", "Android"],
-        "summary": "녹음한 내 목소리로 번역된 문장을 읽어 주는 AI 음성 통역 앱",
+        "role": "Model Server 구현, 보고서·발표 자료 작성 (졸업 후 개선은 1인)",
+        "stack": ["Python", "FastAPI", "Redis", "MariaDB", "GPT-SoVITS", "Whisper", "Android"],
+        "summary": "녹음한 내 목소리로 번역된 문장을 읽어 주는 AI 음성 통역 앱. 졸업 후 음성 합성을 RVC에서 GPT-SoVITS 미세 학습으로 바꿨다",
         "details": [
-            "Android 앱: 녹음, STT, 번역, 재생",
-            "Main Server: 사용자 UUID 관리, 요청 중계, 모델 학습 대기열",
-            "Model Server: 파일 저장, UVR 전처리, RVC 학습, TTS + RVC 변환 (담당)"
+            "Android 앱: 녹음, STT, 재생 (번역은 Main Server가 대신 부른다)",
+            "Main Server: 구글 로그인, 번역 대행, 학습·TTS 작업을 Redis 대기열에 넣기",
+            "Model Server: 녹음 저장, 학습 워커(참고 토막 고르기 + GPT-SoVITS 미세 학습), TTS 워커(내 목소리 모델로 읽기)",
+            "음성 합성 교체: 기계 음성(edge-tts)에 음색만 입히던 RVC → GPT-SoVITS 미세 학습으로 말투까지 내 목소리",
+            "같은 1분 녹음 비교(공개 화자 2명): 목소리 닮음 0.67 → 0.81, 한국어 발음 오류 19%·6% → 4%·4%",
+            "학습은 1분 녹음으로 약 6분 30초 (RTX 3060 1대)"
         ],
         "links": {
             "github": "https://github.com/Luvys99/Reflecxity"
