@@ -63,15 +63,23 @@
     },
     {
         "id": "main",
-        "title": "메인 프로젝트",
-        "subtitle": "준비 중",
-        "period": "",
-        "role": "",
-        "stack": [],
-        "summary": "부트캠프 메인 팀 프로젝트 (준비 중)",
-        "details": [],
-        "links": {},
-        "comingSoon": true
+        "title": "TEUM (틈)",
+        "subtitle": "VSCode 모양 IT 뉴스 서비스",
+        "period": "2026.11 ~ 2027.01 (개발 중)",
+        "role": "팀장 · AWS 배포, 화면, 미니게임 (5인 팀)",
+        "stack": ["React 19", "TypeScript", "Monaco Editor", "xterm.js", "Spring Boot 4", "Java 25", "MySQL", "Redis", "WebSocket", "AWS (EC2, RDS)", "GitHub Actions"],
+        "summary": "AI에게 일을 맡기고 기다리는 틈에, VSCode처럼 생긴 화면에서 눈치 보지 않고 IT 뉴스를 코드처럼 읽는 서비스",
+        "features": ["VSCode 화면", "뉴스를 코드로", "터미널 명령어", "키워드 구독", "채팅", "미니게임"],
+        "details": [
+            "카테고리는 탐색기의 파일, 기사는 코드·주석 모양으로 보인다. 평소엔 위장 코드, Z 키를 누르는 동안만 뉴스",
+            "Command Palette와 터미널(news grep · sub)로 검색하고 키워드를 구독한다",
+            "RSS·뉴스 API·기술 블로그·채용공고를 모으고, 같은 사건 기사를 묶는다 (KOMORAN)",
+            "익명 전체 채팅과 친구 1:1 채팅은 AI 에이전트 창 모양으로"
+        ],
+        "links": {
+            "demo": "https://teum.it.kr",
+            "github": "https://github.com/prgrms-aibe-devcourse/AIBE8_FinalProject_FE_Team1"
+        }
     },
     {
         "id": "forest",
