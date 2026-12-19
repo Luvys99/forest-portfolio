@@ -17,20 +17,6 @@
         }
     },
     {
-        "id": "second",
-        "title": "2차 프로젝트",
-        "subtitle": "EFY · 매칭 플랫폼 채팅",
-        "period": "",
-        "role": "채팅, 파일 업로드",
-        "stack": ["Spring", "Supabase Storage"],
-        "summary": "매칭 플랫폼의 채팅과 파일 업로드를 맡았고, 프로젝트 종료 후 성능 개선을 이어서 하고 있다",
-        "details": [
-            "채팅, 파일 업로드 기능 구현 (담당)",
-            "개인 개선: 메시지 목록의 서명 URL N번 호출 줄이기 (진행 예정)"
-        ],
-        "links": {}
-    },
-    {
         "id": "main",
         "title": "메인 프로젝트",
         "subtitle": "준비 중",
@@ -95,5 +81,29 @@
         "links": {
             "github": "https://github.com/Luvys99/forest-portfolio"
         }
+    },
+    {
+        "id": "side-1",
+        "title": "사이드 프로젝트 1",
+        "subtitle": "준비 중",
+        "period": "",
+        "role": "",
+        "stack": [],
+        "summary": "사이드 프로젝트 (준비 중)",
+        "details": [],
+        "links": {},
+        "comingSoon": true
+    },
+    {
+        "id": "side-2",
+        "title": "사이드 프로젝트 2",
+        "subtitle": "준비 중",
+        "period": "",
+        "role": "",
+        "stack": [],
+        "summary": "사이드 프로젝트 (준비 중)",
+        "details": [],
+        "links": {},
+        "comingSoon": true
     }
 ]
