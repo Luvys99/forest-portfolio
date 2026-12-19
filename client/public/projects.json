@@ -1,9 +1,9 @@
 [
     {
         "id": "graduation",
-        "title": "졸업 작품",
-        "subtitle": "Reflecxity · AI 음성 통역",
-        "period": "",
+        "title": "Reflecxity",
+        "subtitle": "내 목소리로 읽어 주는 AI 음성 통역",
+        "period": "2024 졸업 작품 · 2026.11 ~ 12 개선",
         "role": "Model Server 구현, 보고서·발표 자료 작성 (졸업 후 개선은 1인)",
         "stack": ["Python", "FastAPI", "Redis", "MariaDB", "GPT-SoVITS", "Whisper", "Android"],
         "summary": "녹음한 내 목소리로 번역된 문장을 읽어 주는 AI 음성 통역 앱. 졸업 후 음성 합성을 RVC에서 GPT-SoVITS 미세 학습으로 바꿨다",
