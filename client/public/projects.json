@@ -7,13 +7,55 @@
         "role": "Model Server 구현, 보고서·발표 자료 작성 (졸업 후 개선은 1인)",
         "stack": ["Python", "FastAPI", "Redis", "MariaDB", "GPT-SoVITS", "Whisper", "Android"],
         "summary": "녹음한 내 목소리로 번역된 문장을 읽어 주는 AI 음성 통역 앱. 졸업 후 음성 합성을 RVC에서 GPT-SoVITS 미세 학습으로 바꿨다",
-        "details": [
-            "Android 앱: 녹음, STT, 재생 (번역은 Main Server가 대신 부른다)",
-            "Main Server: 구글 로그인, 번역 대행, 학습·TTS 작업을 Redis 대기열에 넣기",
-            "Model Server: 녹음 저장, 학습 워커(참고 토막 고르기 + GPT-SoVITS 미세 학습), TTS 워커(내 목소리 모델로 읽기)",
-            "음성 합성 교체: 기계 음성(edge-tts)에 음색만 입히던 RVC → GPT-SoVITS 미세 학습으로 말투까지 내 목소리",
-            "같은 1분 녹음 비교(공개 화자 2명): 목소리 닮음 0.67 → 0.81, 한국어 발음 오류 19%·6% → 4%·4%",
-            "학습은 1분 녹음으로 약 6분 30초 (RTX 3060 1대)"
+        "features": ["녹음 1분", "내 목소리 번역 음성", "구글 로그인", "번역 대행", "학습 대기열", "부하 테스트"],
+        "diagram": {
+            "src": "images/reflecxity-architecture.svg",
+            "alt": "Android 앱이 HTTPS와 앱 키로 Mac의 Main Server(FastAPI, MariaDB)에 요청한다. Main은 구글 로그인과 Google 번역을 대신 맡고, 학습·TTS 작업을 Redis Streams의 학습 줄과 TTS 줄에 넣는다. Windows RTX 3060 컴퓨터의 학습 워커(참고 토막 고르기, GPT-SoVITS 미세 학습)와 TTS 워커(엔진 상주, 사용자 모델 바꿔 끼우기)가 Tailscale로 작업을 꺼내 가고, 녹음 파일은 Main이 Windows의 Model Server에 전달한다"
+        },
+        "decisions": [
+            {
+                "title": "말투까지 내 목소리로: RVC → GPT-SoVITS",
+                "decision": "기계 음성에 음색만 입히던 RVC를 빼고, 1분 녹음으로 GPT-SoVITS를 미세 학습해 처음부터 내 목소리로 읽는다",
+                "why": "RVC는 억양·끊어 읽기가 기계 음성 그대로였다. 공개 화자 2명으로 지표를 재니 목소리 닮음 0.67 → 0.81, 한국어 발음 오류 19%·6% → 4%·4%",
+                "tradeoff": "학습이 약 3분 → 6분 30초로 늘었고, 음질 점수(DNSMOS)는 RVC가 조금 더 높다"
+            },
+            {
+                "title": "대기열은 Redis Streams, 워커가 꺼내 간다",
+                "decision": "Main 메모리에 있던 학습 대기열을 Redis로 옮기고, 학습 줄과 TTS 줄을 나눠 Windows 워커가 꺼내 간다",
+                "why": "서버를 재시작해도 요청이 남고, TTS가 학습 뒤에 줄 서지 않는다. GPU 컴퓨터가 늘면 워커만 추가하면 된다",
+                "tradeoff": "Redis를 하나 더 운영하고, 워커가 죽었는지(하트비트·되찾기)를 직접 관리해야 한다"
+            },
+            {
+                "title": "TTS 워커가 엔진을 올려 둔 채로",
+                "decision": "요청마다 새 프로세스를 띄우지 않고, 워커가 엔진을 들고 있다가 사용자 모델만 바꿔 끼운다",
+                "why": "원래 TTS 14.5초 중 9초가 매번 버려지는 준비 시간이었다. 지금은 한 문장 1 ~ 2.3초 (사용자가 바뀌면 +2.2초)",
+                "tradeoff": "워커가 GPU 메모리를 계속 차지한다"
+            },
+            {
+                "title": "GPU 1대에는 TTS 워커 1개",
+                "decision": "부하 테스트 결과로 TTS 워커를 1개만 둔다",
+                "why": "워커 2개는 GPU 메모리를 나눠 써서 처리량은 거의 그대로이고, 학습이 6분 31초 → 12분 8초로 느려졌다",
+                "tradeoff": "동시에 10문장이 몰리면 15 ~ 16초를 기다린다. GPU를 늘리지 못한 자원의 한계"
+            }
+        ],
+        "details": [],
+        "sections": [
+            {
+                "title": "원본에서 바꾼 것",
+                "items": [
+                    "학습이 실패하면 기록하고 알린다 (원래는 앱이 최대 6시간 기다렸다)",
+                    "번역 키를 앱에서 빼고 Main이 대신 호출, 앱 키·요청 수 제한·하루 글자 수 상한",
+                    "녹음 업로드 형식 검사, 동시 TTS 요청에서 남의 문장이 섞이던 임시 파일 분리",
+                    "원래 팀 코드(RVC) 약 3만 8천 줄은 옆에 붙이기 → 바꾸기 → 태그(rvc-final) → 지우기 순서로 걷어냈다"
+                ]
+            },
+            {
+                "title": "진행 방식",
+                "items": [
+                    "원본은 팀 프로젝트(Model Server 담당), 졸업 후 원본을 가져와 혼자 분석·개선",
+                    "이슈 → 브랜치 → PR, GitHub Actions CI, 바꾸기 전후를 측정해 README에 기록"
+                ]
+            }
         ],
         "links": {
             "github": "https://github.com/Luvys99/Reflecxity"

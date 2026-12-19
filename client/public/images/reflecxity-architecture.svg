@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 424" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title>Reflecxity 아키텍처</title>
+  <defs>
+    <marker id="gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffd34d"/>
+    </marker>
+    <marker id="mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8dffe0"/>
+    </marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dceee8"/>
+    </marker>
+  </defs>
+
+  <!-- 바탕 -->
+  <rect x="1" y="1" width="518" height="422" rx="14" fill="rgba(2,10,16,0.45)" stroke="rgba(255,211,77,0.25)"/>
+
+  <!-- Android 앱 -->
+  <rect x="16" y="16" width="176" height="96" rx="12" fill="rgba(13,49,64,0.9)" stroke="rgba(141,255,224,0.45)"/>
+  <text x="104" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff6d6">Android 앱</text>
+  <text x="104" y="68" text-anchor="middle" font-size="11" fill="#dceee8">녹음 1분 · STT</text>
+  <text x="104" y="86" text-anchor="middle" font-size="11" fill="#dceee8">번역 문장을 내 목소리로 재생</text>
+
+  <!-- 앱 ↔ Main -->
+  <path d="M196 54 L288 54" stroke="#dceee8" stroke-width="1.6" fill="none" marker-end="url(#gray)"/>
+  <path d="M288 78 L196 78" stroke="#dceee8" stroke-width="1.6" fill="none" marker-end="url(#gray)"/>
+  <text x="242" y="46" text-anchor="middle" font-size="10.5" fill="#dceee8">HTTPS · 앱 키</text>
+  <text x="242" y="96" text-anchor="middle" font-size="10.5" fill="#9fc4ba">번역 · 음성</text>
+
+  <!-- Main Server -->
+  <rect x="292" y="16" width="212" height="96" rx="12" fill="rgba(255,211,77,0.14)" stroke="#ffd34d"/>
+  <text x="398" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff6d6">Main Server</text>
+  <text x="398" y="62" text-anchor="middle" font-size="11" fill="#dceee8">Mac · FastAPI · MariaDB</text>
+  <text x="398" y="80" text-anchor="middle" font-size="11" fill="#dceee8">구글 로그인 · 번역 대행(Google)</text>
+  <text x="398" y="98" text-anchor="middle" font-size="11" fill="#dceee8">요청 수 제한</text>
+
+  <!-- Main → Redis -->
+  <path d="M330 114 L292 152" stroke="#ffd34d" stroke-width="1.8" fill="none" marker-start="url(#gold)" marker-end="url(#gold)"/>
+  <text x="196" y="138" text-anchor="middle" font-size="10.5" fill="#ffe9a8">작업 넣기 · TTS 끝 신호 기다리기</text>
+
+  <!-- Redis -->
+  <rect x="120" y="154" width="236" height="58" rx="12" fill="rgba(255,211,77,0.14)" stroke="#ffd34d"/>
+  <text x="238" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff6d6">Redis Streams</text>
+  <text x="238" y="198" text-anchor="middle" font-size="11" fill="#dceee8">학습 줄 · TTS 줄 따로, 작업 장부</text>
+
+  <!-- Main → Model Server (녹음 파일) -->
+  <path d="M470 114 L470 296" stroke="rgba(220,238,232,0.6)" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#gray)"/>
+  <text x="462" y="206" text-anchor="end" font-size="10.5" fill="#9fc4ba">녹음 전달</text>
+
+  <!-- Redis → 워커 (Tailscale, 워커가 꺼내 감) -->
+  <path d="M128 214 L128 294" stroke="#8dffe0" stroke-width="1.6" fill="none" marker-end="url(#mint)"/>
+  <path d="M300 214 L300 294" stroke="#8dffe0" stroke-width="1.6" fill="none" marker-start="url(#mint)" marker-end="url(#mint)"/>
+  <text x="312" y="250" font-size="10.5" fill="#c8fff0">Tailscale · 워커가 꺼내 감</text>
+
+  <!-- Windows GPU 컴퓨터 -->
+  <rect x="16" y="262" width="488" height="146" rx="12" fill="none" stroke="rgba(141,255,224,0.45)" stroke-dasharray="6 4"/>
+  <text x="140" y="282" font-size="12" font-weight="700" fill="#c8fff0">Windows · RTX 3060 1대</text>
+
+  <rect x="28" y="296" width="164" height="100" rx="10" fill="rgba(141,255,224,0.1)" stroke="rgba(141,255,224,0.55)"/>
+  <text x="110" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c8fff0">학습 워커</text>
+  <text x="110" y="340" text-anchor="middle" font-size="10.5" fill="#dceee8">참고 토막 고르기</text>
+  <text x="110" y="357" text-anchor="middle" font-size="10.5" fill="#dceee8">GPT-SoVITS 미세 학습</text>
+  <text x="110" y="381" text-anchor="middle" font-size="10.5" fill="#9fc4ba">1분 녹음 → 약 6분 30초</text>
+
+  <rect x="202" y="296" width="164" height="100" rx="10" fill="rgba(141,255,224,0.1)" stroke="rgba(141,255,224,0.55)"/>
+  <text x="284" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c8fff0">TTS 워커</text>
+  <text x="284" y="340" text-anchor="middle" font-size="10.5" fill="#dceee8">엔진을 올려 둔 채</text>
+  <text x="284" y="357" text-anchor="middle" font-size="10.5" fill="#dceee8">사용자 모델만 바꿔 끼움</text>
+  <text x="284" y="381" text-anchor="middle" font-size="10.5" fill="#9fc4ba">한 문장 1 ~ 2.3초</text>
+
+  <rect x="376" y="296" width="116" height="100" rx="10" fill="rgba(13,49,64,0.9)" stroke="rgba(220,238,232,0.45)"/>
+  <text x="434" y="318" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff6d6">Model Server</text>
+  <text x="434" y="340" text-anchor="middle" font-size="10.5" fill="#dceee8">녹음 저장</text>
+  <text x="434" y="357" text-anchor="middle" font-size="10.5" fill="#dceee8">목록 · 삭제</text>
+</svg>
