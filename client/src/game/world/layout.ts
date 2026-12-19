@@ -6,6 +6,7 @@
 //      사다리     ║         ║     사다리
 //   [1층 왼쪽]═══╣         ╠═══[1층 오른쪽]   ← FLOOR_1_Y
 //      사다리     ║ [아래 포탈] ║     사다리
+//  (시작) [최종 프로젝트]                     ← 땅, 들어오자마자 보인다
 // ───────────────────────────────────────── ← GROUND_Y
 
 export const VIEW_W = 1280;
@@ -62,12 +63,14 @@ export interface SpotDef
     y: number;
 }
 
-// 발판마다 프로젝트 구슬 하나 (내용은 public/projects.json에서 같은 id로 찾는다)
+// 최종 프로젝트는 시작 위치 옆 땅에, 나머지는 발판마다 하나씩
+// (내용은 public/projects.json에서 같은 id로 찾는다)
 export const PROJECT_SPOTS: SpotDef[] = [
+    { id: 'main', x: TREE_X - 450, y: GROUND_Y },
     { id: 'graduation', x: TREE_X - 400, y: FLOOR_1_Y },
-    { id: 'second', x: TREE_X - 400, y: FLOOR_2_Y },
-    { id: 'main', x: TREE_X + 400, y: FLOOR_1_Y },
-    { id: 'forest', x: TREE_X + 400, y: FLOOR_2_Y }
+    { id: 'forest', x: TREE_X + 400, y: FLOOR_1_Y },
+    { id: 'side-1', x: TREE_X - 400, y: FLOOR_2_Y },
+    { id: 'side-2', x: TREE_X + 400, y: FLOOR_2_Y }
 ];
 
 export const ABOUT_SPOT: SpotDef = { id: 'about', x: TREE_X + 300, y: CANOPY_Y };
